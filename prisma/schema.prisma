@@ -10,11 +10,17 @@ datasource db {
 
 model User {
   id           String  @id @default(nanoid())
+  // Публичный логин, по нему другие находят человека и приглашают.
   username     String  @unique
+  // Почта для подтверждения и восстановления пароля.
   email        String  @unique
+  // Хэш пароля (Argon2id), сам пароль нигде не хранится и не возвращается в API
   passwordHash String  @map("password_hash")
+  // Имя для показа в интерфейсе: «Дима»
   displayName  String  @map("display_name")
+  // Подтверждена ли почта. Пока false, войти и принимать приглашения нельзя
   isVerified   Boolean @default(false) @map("is_verified")
+  // Ключ файла аватарки в Selectel S3
   avatarUrl    String? @map("avatar_url")
 
   createdAt DateTime @default(now()) @map("created_at")
