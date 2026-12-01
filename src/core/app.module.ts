@@ -1,15 +1,17 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
-import { ConfigModule, ConfigService } from '@nestjs/config';
-import { PrismaModule } from '../infrastructure/prisma/prisma.module.js';
+import { ConfigModule } from '@nestjs/config';
+import { AuthModule } from '@/modules/auth/auth.module.js';
+import { InfrastructureModule } from '@/infrastructure/infrastructure.module.js';
 
 @Module({
    imports: [
       ConfigModule.forRoot({
          isGlobal: true,
       }),
-      PrismaModule
+      InfrastructureModule,
+      AuthModule,
    ],
    controllers: [AppController],
    providers: [AppService],
