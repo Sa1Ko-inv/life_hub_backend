@@ -1,13 +1,36 @@
-import { Injectable } from '@nestjs/common';
+import { ConflictException, Injectable } from '@nestjs/common';
 import { PrismaService } from '@/infrastructure/prisma/prisma.service.js';
 import { UserCreateInput } from '@prisma/generated/models.js';
 import { RegisterDto } from '@/modules/auth/dto/register.dto.js';
+import { UserService } from '@/modules/user/user.service.js';
 
 @Injectable()
 export class AuthService {
-   public constructor(private readonly prismaService: PrismaService) {}
+   public constructor(
+      private readonly prismaService: PrismaService,
+      private readonly userService: UserService
+   ) {}
 
-   public async register() {}
+   public async register(dto: RegisterDto) {
+      const isExists = await this.userService.findByEmail(dto.email);
+
+      if (isExists) {
+         throw new ConflictException(
+            'Пользователь с таким email уже существует. Пожалуйста, используйте другой email или войдите в систему.'
+         );
+      }
+
+      const newUser = await this.userService.create(
+         dto.username,
+         dto.email,
+         dto.password,
+         dto.displayName,
+         false,
+         ''
+      );
+
+      return newUser;
+   }
 
    public async login() {}
 

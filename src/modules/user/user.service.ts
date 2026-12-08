@@ -1,7 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '@/infrastructure/prisma/prisma.service.js';
-import { NotFoundError } from 'rxjs';
-import { CreateUserDto } from '@/modules/user/dto/create-user.dto.js';
 import { hash } from 'argon2';
 
 @Injectable()
