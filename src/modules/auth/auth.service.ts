@@ -12,11 +12,19 @@ export class AuthService {
    ) {}
 
    public async register(dto: RegisterDto) {
-      const isExists = await this.userService.findByEmail(dto.email);
+      const isExistsEmail = await this.userService.findByEmail(dto.email);
 
-      if (isExists) {
+      if (isExistsEmail) {
          throw new ConflictException(
             'Пользователь с таким email уже существует. Пожалуйста, используйте другой email или войдите в систему.'
+         );
+      }
+
+      const isExistsUsername = await this.userService.findByUsername(dto.username);
+
+      if (isExistsUsername) {
+         throw new ConflictException(
+            'Пользователь с таким username уже существует. Пожалуйста, используйте другой username.'
          );
       }
 

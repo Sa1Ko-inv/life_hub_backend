@@ -23,10 +23,6 @@ export class UserService {
          where: { email },
       });
 
-      if (!user) {
-         throw new NotFoundException('Пользователь с таким EMAIL не найден');
-      }
-
       return user;
    }
 
@@ -35,9 +31,7 @@ export class UserService {
          where: { username },
       });
 
-      if (!user) {
-         throw new NotFoundException('Пользователь с таким Username не найден');
-      }
+      return user;
    }
 
    public async create(
