@@ -20,19 +20,19 @@ export class RedisService extends Redis implements OnModuleInit, OnModuleDestroy
    public async onModuleInit() {
       const start = Date.now();
 
-      this.logger.log('Иницилизация Redis соединения');
+      this.logger.log('💾 Инициализация Redis соединения');
 
       this.on('connect', () => {
-         this.logger.log('Redis подключается');
+         this.logger.log('🔄 Redis подключается');
       });
 
       this.on('ready', () => {
          const ms = Date.now() - start;
-         this.logger.log(`Redis подключен за ${ms}ms`);
+         this.logger.log(`✅ Redis подключен за (time=${ms}ms)`);
       });
 
       this.on('error', error => {
-         this.logger.error(`Ошибка Redis`, {
+         this.logger.error(`❌ Ошибка Redis`, {
             error: error.message ?? error,
          });
       });
